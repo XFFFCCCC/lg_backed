@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.LgSurveyRecordMapper">
+
+    <sql id="table_columns">
+        `id`, `open_id`,  `survey_id` , `mobile`,  `id_card`, `name`, `log_timestamp_mils`,
+        `physique`, `score_json`, `add_timestamp_mils`, `mod_timestamp_mils`
+    </sql>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="LgSurveyRecordPO" keyProperty="id" >
+        insert into `lg_survey_record`
+        ( `open_id`,  `survey_id` , `mobile`,  `id_card`, `name`, `log_timestamp_mils`,
+        `physique`, `score_json`, `add_timestamp_mils`, `mod_timestamp_mils`)
+         values
+        ( #{openId}, #{surveyId}, #{mobile}, #{idCard}, #{name}, #{logTimestampMils},
+          #{physique}, #{scoreJson}, #{addTimestampMils}, #{modTimestampMils})
+    </insert>
+
+
+    <select id="query" resultType="LgSurveyRecordPO">
+        select <include refid="table_columns"/>
+        from `lg_survey_record`
+        where `id_card` = #{idCard} AND `survey_id` = #{surveyId}
+    </select>
+
+    <select id="queryWithOpenId" resultType="LgSurveyRecordPO">
+        select <include refid="table_columns"/>
+        from `lg_survey_record`
+        where `open_id` = #{openId} AND `survey_id` in
+        <foreach collection="list" item="surveyId" separator="," open="(" close=")">
+            #{surveyId}
+        </foreach>
+    </select>
+
+    <update id="update" parameterType="LgSurveyRecordPO">
+        update `lg_survey_record`
+        SET `physique` = #{physique},
+            `score_json` = #{scoreJson},
+            `log_timestamp_mils` = #{logTimestampMils},
+            `mod_timestamp_mils` = #{modTimestampMils},
+            `open_id` = #{openId}
+        where `id` = #{id}
+    </update>
+
+    <delete id="delete">
+        delete from `lg_survey_record`
+        where `id_card` = #{idCard} AND `survey_id` = #{surveyId}
+    </delete>
+
+</mapper>

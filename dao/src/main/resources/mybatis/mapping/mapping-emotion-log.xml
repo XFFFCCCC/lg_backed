@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.EmotionLogMapper">
+
+
+    <sql id="table_columns">
+        `log_id`, `log_timestamp`, `message_id`, `user_id`, `user_mobile`,
+        `latitude` , `longitude` , `audio_url` , `emotion`, `valence` , `arousal`, `status`,
+        `q1`, `q2`, `q3`, `q4`, `q5`, `q6`, `q7`, `q8`, `q9`, `q10`
+    </sql>
+
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="EmotionRecordLogPO" keyProperty="log_id" >
+        insert into `emotion_log`(
+        `log_timestamp`, `message_id`, `user_id`, `user_mobile`,
+        `latitude`, `longitude`, `audio_url` , `emotion`, `valence` , `arousal`, `status`,
+        `q1`, `q2`, `q3`, `q4`, `q5`, `q6`, `q7`, `q8`, `q9`, `q10`)
+         values
+        ( #{logTimestamp}, #{messageId}, #{userId}, #{userMobile},
+        #{latitude}, #{longitude}, #{audioUrl}, #{emotion}, #{valence}, #{arousal}, #{status},
+        #{q1}, #{q2}, #{q3}, #{q4}, #{q5}, #{q6}, #{q7}, #{q8}, #{q9}, #{q10}
+        )
+    </insert>
+
+    <update id="update_self" parameterType="EmotionRecordLogPO">
+        update `emotion_log`
+        set `message_id` = `log_id`
+    </update>
+
+
+
+    <select id="queryWithMessageId" resultType="EmotionRecordLogPO">
+        select <include refid="table_columns"/>
+        from `emotion_log`
+        where `message_id` = #{id}
+
+    </select>
+
+
+    <select id="queryLatest" resultType="EmotionRecordLogPO">
+        select <include refid="table_columns"/>
+        from `emotion_log`
+        where `user_id` = #{userId} ORDER BY `log_timestamp` desc limit 1
+    </select>
+
+    <select id="queryWithTime" resultType="EmotionRecordLogPO">
+        select <include refid="table_columns"/>
+        from `emotion_log`
+        where `log_timestamp` between #{startTime} AND #{endTime}
+    </select>
+
+    <update id="update_emotion">
+        update `emotion_log`
+        set `emotion` = #{emotion_class},
+            `status` = #{status_flag}
+        where `message_id` = #{Msg_id}
+    </update>
+
+
+    <update id="update_valence">
+        update `emotion_log`
+        set `valence` = #{valence_class},
+        `status` = #{status_flag}
+        where `message_id` = #{Msg_id}
+    </update>
+
+    <update id="update_arousal">
+        update `emotion_log`
+        set `arousal` = #{arousal_class},
+        `status` = #{status_flag}
+        where `message_id` = #{Msg_id}
+    </update>
+
+
+
+
+</mapper>

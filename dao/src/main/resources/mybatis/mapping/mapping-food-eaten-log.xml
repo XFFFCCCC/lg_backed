@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.FoodEatenLogMapper">
+
+    <sql id="table_columns">
+        `log_id`, `log_timestamp`, `message_id`, `user_id`, `user_mobile`, `log_type` ,`log_content`,
+        `food_url` , `latitude` , `longitude` , `food_name` , `desc_food_url`, `weight` , `preference_star`, `status`
+    </sql>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="FoodEatenLogPO" keyProperty="logId" >
+        insert into `food_eaten_log`(
+        `log_timestamp`, `message_id`, `user_id`, `user_mobile`, `log_type`, `log_content`, `food_url`,
+        `latitude`, `longitude`, `food_name`, `desc_food_url`, `weight`, `preference_star`, `status`)
+         values
+        ( #{logTimestamp}, #{messageId}, #{userId}, #{userMobile}, #{logType}, #{logContent}, #{foodUrl},
+          #{latitude}, #{longitude}, #{foodName}, #{descFoodUrl}, #{weight}, #{preferenceStar}, #{status}
+        )
+    </insert>
+
+    <select id="queryWithMessageId" resultType="FoodEatenLogPO">
+        select <include refid="table_columns"/>
+        from `food_eaten_log`
+        where `message_id` = #{id}
+              AND `status` = 0
+    </select>
+
+    <!--带gps的查询-->
+    <select id="queryWithGps" resultType="FoodEatenLogPO">
+        select <include refid="table_columns"/>
+        from `food_eaten_log`
+        where `user_id` = #{userId} AND `status` = 0
+            <if test="beiginTimeMilis != null and endTimeMilis !=null">
+            AND `log_timestamp` BETWEEN #{beiginTimeMilis} AND #{endTimeMilis}
+            </if>
+            <if test="meters != null">
+            AND DISTANCE(POINT(#{lantitude}, #{longitude}), POINT(latitude, longitude)) * 111195 <![CDATA[ <= ]]> #{meters}
+            </if>
+        order by log_timestamp desc
+    </select>
+
+    <select id="queryLatest" resultType="FoodEatenLogPO">
+        select <include refid="table_columns"/>
+        from `food_eaten_log`
+        where `user_id` = #{userId} AND `status` = 0
+        ORDER BY log_timestamp desc limit 1
+    </select>
+
+    <update id="update">
+        update `food_eaten_log`
+        set `preference_star` = #{star},
+            `weight` = #{weight}
+        where `log_id` = #{id}
+    </update>
+
+    <update id="updateDesc">
+        update `food_eaten_log`
+        set `desc_food_url` = #{url}
+        where `log_id` = #{id}
+    </update>
+
+    <update id="delete" >
+        update `food_eaten_log`
+        set `status` = 1
+        where `log_id` = #{id}
+    </update>
+
+</mapper>

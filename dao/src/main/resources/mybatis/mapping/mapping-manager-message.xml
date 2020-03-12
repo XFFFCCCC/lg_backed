@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.ManagerMessageMapper">
+
+    <sql id="table_columns">
+        `id`, `manager_id`, `user_id`,`text`,`status`, `posted`, `add_timestamp_mils`,`mod_timestamp_mils`
+    </sql>
+
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="ManagerMessagePO" keyProperty="id" >
+        insert into `manager_message`(
+          `manager_id`, `user_id`,`text`,`status`, `posted`, `add_timestamp_mils`,`mod_timestamp_mils`)
+         values
+        ( #{managerId}, #{userId}, #{text}, #{status}, #{posted}, #{addTimestampMils}, #{modTimestampMils}
+        )
+    </insert>
+
+    <update id="update" parameterType="ManagerMessagePO">
+        update `manager_message`
+        SET `status` = #{status} , `posted` = #{posted}
+        where `id` = #{id}
+    </update>
+
+
+    <select id="query" resultType="ManagerMessagePO">
+        select <include refid="table_columns"/>
+        from `manager_message`
+        where `user_id` = #{userId} and `manager_id` = #{managerId} and `status` = 0
+        <if test="start != null and end != null ">
+            AND `add_timestamp_mils` BETWEEN #{start} AND #{end}
+        </if>
+        <if test="start != null and  end == null">
+            AND `add_timestamp_mils` <![CDATA[ >= ]]> #{start}
+        </if>
+        order by add_timestamp_mils
+    </select>
+
+    <select id="queryPosted" resultType="ManagerMessagePO">
+        select <include refid="table_columns"/>
+        from `manager_message`
+        where `user_id` = #{userId} and `manager_id` = #{managerId}
+                and `status` = 0
+                and `posted` = #{posted}
+        order by add_timestamp_mils
+
+    </select>
+
+</mapper>

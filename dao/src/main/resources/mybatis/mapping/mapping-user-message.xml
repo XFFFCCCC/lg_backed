@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.UserMessageMapper">
+
+    <sql id="table_columns">
+        `id`, `user_id`, `user_mobile`, `client`, `type` ,`text`, `url` ,
+        `latitude` , `longitude` , `has_replied` , `status`, `add_timestamp_mils`,`mod_timestamp_mils`
+    </sql>
+
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="UserMessagePO" keyProperty="id" >
+        insert into `user_message`(
+          `user_id`, `user_mobile`, `client`, `type` ,`text`, `url` ,
+          `latitude` , `longitude` , `has_replied` ,  `status`, `add_timestamp_mils`, `mod_timestamp_mils` )
+         values
+        ( #{userId}, #{userMobile}, #{client}, #{type}, #{text}, #{url},
+          #{latitude}, #{longitude},#{hasReplied}, #{status}, #{addTimestampMils}, #{modTimestampMils}
+        )
+    </insert>
+
+
+    <update id="update" parameterType="UserMessagePO">
+        update `user_message`
+        set `status` = #{status},
+            `has_replied` = #{hasReplied},
+            `mod_timestamp_mils` = #{modTimestampMils}
+        where `id` = #{id}
+    </update>
+
+    <select id="queryOne" resultType="UserMessagePO">
+        select <include refid="table_columns"/>
+        from `user_message`
+        where `id` = #{id}
+    </select>
+
+    <select id="query" resultType="UserMessagePO">
+        select <include refid="table_columns"/>
+        from `user_message`
+        where `user_id` = #{userId}
+        <if test="start != null and end != null ">
+            AND `add_timestamp_mils` BETWEEN #{start} AND #{end}
+        </if>
+        <if test="start != null and  end == null">
+            AND `add_timestamp_mils` <![CDATA[ >= ]]> #{start}
+        </if>
+        order by add_timestamp_mils desc
+    </select>
+
+    <select id="statistic" resultType="UserMessageStatisticPO">
+        select `user_id`,`user_mobile`, count(*) as `count`
+        from `user_message`
+        where `status` = 0
+        group by `user_id`,`user_mobile`
+    </select>
+
+    <select id="statisticDoctor" resultType="UserMessageStatisticPO">
+        select t0.user_id,t0.user_mobile, count(*) as `count`
+        from `user_message` t0
+        JOIN `user_role` t1
+        ON t0.user_id = t1.user_id
+        where t0.status = 0 and t1.role = 2
+        group by t0.user_id,t0.user_mobile
+    </select>
+
+</mapper>

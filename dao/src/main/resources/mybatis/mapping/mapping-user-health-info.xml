@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.UserHealthInfoMapper">
+
+    <sql id="table_columns">
+        `id`, `user_id`, `user_mobile`, `birth_timestamp_secs` ,
+        `height`, `weight` , `heat`, `step`,`sex` , `blood_glucose` , `physique_id` ,
+        `intervention_programs`,`add_timestamp_mils`,`mod_timestamp_mils`
+    </sql>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="UserHealthInfoPO" keyProperty="id" >
+        insert into `user_health_info`(
+        `user_id`, `user_mobile`, `birth_timestamp_secs` ,
+        `height`, `weight` , `heat`, `step`, `sex` , `blood_glucose` , `physique_id` ,
+        `intervention_programs`,`add_timestamp_mils`,`mod_timestamp_mils`)
+         values
+        ( #{userId}, #{userMobile}, #{birthTimestampSecs},
+          #{height}, #{weight}, #{heat}, #{step}, #{sex}, #{bloodGlucose},#{physiqueId},
+          #{interventionPrograms}, #{addTimestampMils}, #{modTimestampMils}
+        )
+    </insert>
+
+    <!--查询-->
+    <select id="query" resultType="UserHealthInfoPO">
+        select <include refid="table_columns"/>
+        from `user_health_info`
+        where `user_id` = #{userId}
+    </select>
+
+    <!--更新-->
+    <update id="update" parameterType="UserHealthInfoPO">
+        update `user_health_info`
+        set `birth_timestamp_secs` = #{birthTimestampSecs},
+            `height` = #{height},
+            `weight` = #{weight},
+            `step` = #{step},
+            `sex` = #{sex},
+            `heat` = #{heat}
+            `blood_glucose` = #{bloodGlucose},
+            `physique_id` = #{physiqueId},
+            `intervention_programs` = #{interventionPrograms},
+            `mod_timestamp_mils` = #{modTimestampMils}
+        where `id` = #{id}
+    </update>
+
+</mapper>

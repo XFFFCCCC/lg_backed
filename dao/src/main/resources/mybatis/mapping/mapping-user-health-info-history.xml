@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.UserHealthInfoHistoryMapper">
+
+    <sql id="table_columns">
+        `id`, `user_id`, `user_mobile`, `type` ,`data`,`add_timestamp_mils`
+    </sql>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="UserHealthInfoHistoryPO" keyProperty="id" >
+        insert into `user_health_info_history`(
+        `user_id`, `user_mobile`, `type` ,`data`,`add_timestamp_mils`)
+         values
+        ( #{userId}, #{userMobile}, #{type}, #{data}, #{addTimestampMils})
+    </insert>
+
+    <!--查询-->
+    <select id="query" resultType="UserHealthInfoHistoryPO">
+        select <include refid="table_columns"/>
+        from `user_health_info_history`
+        where `user_id` = #{userId}
+              AND `type` = #{type}
+        order by add_timestamp_mils desc
+    </select>
+
+</mapper>

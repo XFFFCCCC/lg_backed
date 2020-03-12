@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.EventLogMapper">
+
+
+    <sql id="table_columns">
+        `id`, `user_id`, `activity`, `start_timestap_mils`, `end_timestamp_mils`, `add_timestamp_mils`
+    </sql>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="EventLogPO" keyProperty="id" >
+        insert into `event_log`(
+        `user_id`, `activity`, `start_timestap_mils`, `end_timestamp_mils`, `add_timestamp_mils` )
+         values
+        ( #{userId}, #{activity}, #{startTimestapMils}, #{endTimestampMils}, #{addTimestampMils} )
+    </insert>
+
+
+</mapper>

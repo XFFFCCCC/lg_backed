@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.WxUserInfoMapper">
+
+    <sql id="table_columns">
+        `id`, `mp_open_id`, `user_mobile`, `nick_name`, `sex` ,
+         `language` , `city` , `province`,`country`, `head_img_url`,
+         `subscribe_time`, `subscribe_scene`, `union_id`, `remark`, `add_timestamp_mils`,`mod_timestamp_mils`
+    </sql>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="WxUserInfoPO" keyProperty="id" >
+        insert into `wx_user_info`(
+         `mp_open_id`, `user_mobile`, `nick_name`, `sex` ,`language` ,
+         `city` , `province`,`country`, `head_img_url`, `subscribe_time`,
+         `subscribe_scene`, `union_id`, `remark`, `add_timestamp_mils`,`mod_timestamp_mils`)
+         values
+        ( #{mpOpenId}, #{userMobile}, #{nickName},#{sex}, #{language},
+          #{city}, #{province}, #{country}, #{headImgUrl}, #{subscribeTime},
+          #{subscribeScene}, #{unionId}, #{remark}, #{addTimestampMils}, #{modTimestampMils}
+        )
+    </insert>
+
+    <!--查询-->
+    <select id="query" resultType="WxUserInfoPO">
+        select <include refid="table_columns"/>
+        from `wx_user_info`
+        where `mp_open_id` = #{openId}
+    </select>
+
+    <!--更新-->
+    <update id="update" parameterType="WxUserInfoPO">
+        update `wx_user_info`
+        set `user_mobile` = #{userMobile},
+            `nick_name` = #{nickName},
+            `sex` = #{sex},
+            `language` = #{language},
+            `city` = #{city},
+            `province` = #{province},
+            `country` = #{country},
+            `head_img_url` = #{headImgUrl},
+            `union_id` = #{unionId},
+            `remark` = #{remark},
+            `subscribe_scene` = #{subscribeScene},
+            `subscribe_time` = #{subscribeTime},
+            `mod_timestamp_mils` = #{modTimestampMils}
+        where `id` = #{id}
+    </update>
+
+</mapper>

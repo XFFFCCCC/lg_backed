@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.SurveyInfoMapper">
+
+    <!--插入数据-->
+    <insert id="addAnswer" parameterType="AnswerPO" keyProperty="id" >
+        insert into `answer`(
+         `user_id`, `survey_id`, `question_id`, `answer_id`, `invest_timestamp`)
+         values
+        (#{userId}, #{surveyId}, #{questionId}, #{optionId}, #{investTimeStamp})
+    </insert>
+
+
+    <select id="queryOptions" resultType="OptionPO">
+        select `option_id`,`option_desc`
+        from `option`
+        where survey_id = #{surveyId} AND question_id = #{questionId}
+    </select>
+
+    <select id="queryQuestions" resultType="QuestionPO" >
+        select `question_id`,`question_type`,`question_desc`
+        from `question`
+        where survey_id = #{id}
+    </select>
+
+    <select id="queryOption" parameterType="OptionPO" resultType="OptionPO">
+        select `option_id`
+        from `option`
+        where survey_id = #{surveyId} AND question_id = #{questionId} AND option_id = #{optionId}
+    </select>
+
+
+    <select id="queryQuestion" parameterType="QuestionPO" resultType="QuestionPO" >
+        select `question_id`
+        from `question`
+        where survey_id = #{surveyId} AND question_id = #{questionId}
+    </select>
+
+    <select id="querySurvey" resultType="SurveyPO">
+        select `survey_id`,`survey_title`,`survey_desc`
+        from `survey`
+        where survey_id = #{id}
+    </select>
+
+    <insert id="insertSurvey" parameterType="SurveyPO">
+        insert into `survey`(
+        `survey_id`, `survey_title`, `survey_desc`)
+         values
+        (#{surveyId},#{surveyTitle}, #{surveyDesc})
+    </insert>
+
+    <insert id="insertQuestion" parameterType="QuestionPO" keyProperty="id">
+        insert into `question`(
+        `question_id`, `question_type`, `question_desc`,`survey_id`)
+         values
+        (#{questionId}, #{questionType}, #{questionDesc}, #{surveyId})
+    </insert>
+
+    <insert id="insertOption" parameterType="OptionPO"  >
+        insert into `option`(
+        `option_id` , `option_desc`, `question_id`, `survey_id`)
+         values
+        (#{optionId},#{optionDesc}, #{questionId}, #{surveyId})
+    </insert>
+
+    <delete id="delSurvey">
+        delete from  `survey`
+        where survey_id = #{surveyId}
+    </delete>
+
+    <delete id="delQuestions">
+        delete from  `question`
+        where survey_id = #{surveyId}
+    </delete>
+
+    <delete id="delQuestion" parameterType="QuestionPO">
+        delete from  `question`
+        where survey_id = #{surveyId} And question_id = #{questionId}
+    </delete>
+
+    <delete id="delOptions">
+        delete from  `option`
+        where survey_id = #{surveyId}
+    </delete>
+
+    <delete id="delOption" parameterType="OptionPO">
+        delete from  `option`
+        where survey_id = #{surveyId} AND question_id = #{questionId} AND option_id = #{optionId}
+    </delete>
+
+    <delete id="delAnswers">
+        delete from  `answer`
+        where survey_id = #{surveyId} AND user_id = #{userId}
+    </delete>
+
+
+
+</mapper>

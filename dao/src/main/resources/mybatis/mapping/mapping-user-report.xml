@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.UserReportMappper">
+
+    <sql id="table_columns">
+        `id`, `user_id`,  `type` , `begin_date`,  `end_date`, `report_url`, `mod_timestamp_mils`
+    </sql>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="UserReportPO" keyProperty="id" >
+        insert into `user_report`
+        ( `user_id`,  `type` , `begin_date`,  `end_date`, `report_url`, `mod_timestamp_mils`)
+         values
+        ( #{userId}, #{type}, #{beginDate}, #{endDate}, #{reportUrl}, #{modTimestampMils} )
+    </insert>
+
+
+    <update id="update" parameterType="UserReportPO">
+        update `user_report`
+        set `status` = #{status},
+            `has_replied` = #{hasReplied},
+            `mod_timestamp_mils` = #{modTimestampMils}
+        where `id` = #{id}
+    </update>
+
+
+    <select id="queryDailyReport" resultType="UserReportPO">
+        select <include refid="table_columns"/>
+        from `user_report`
+        where
+        <if test="userId != null">
+            `user_id` = #{userId} and `type` = 1 and `end_date` = #{endDate}
+        </if>
+        <if test="userId == null">
+            type` = 1 and `end_date` = #{endDate}
+        </if>
+
+    </select>
+
+    <select id="queryWeekReport" resultType="UserReportPO">
+        select <include refid="table_columns"/>
+        from `user_report`
+        where
+        <if test="userId != null ">
+            `user_id` = #{userId} and `type` = 2 and `end_date` between #{startDate} and #{endDate}
+        </if>
+        <if test="userId == null ">
+            `type` = 2 and `end_date` between #{startDate} and #{endDate}
+        </if>
+
+    </select>
+
+</mapper>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.WxUserSessionMapper">
+
+    <sql id="table_columns">
+        `id`, `user_id`,  `state` , `data`, `latitude`, `longitude`, `mod_timestamp_mils`
+    </sql>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="WxUserSessionPO" keyProperty="id" >
+        insert into `wx_user_session`
+        ( `user_id`,  `state` , `data`, `latitude`, `longitude`,`mod_timestamp_mils`)
+         values
+        ( #{userId}, #{state}, #{data}, #{latitude}, #{longitude}, #{modTimestampMils} )
+    </insert>
+
+
+    <update id="update" parameterType="WxUserSessionPO">
+        update `wx_user_session`
+        set `state` = #{state},
+            `data` = #{data},
+            `latitude` = #{latitude},
+            `longitude` = #{longitude},
+            `mod_timestamp_mils` = #{modTimestampMils}
+        where `id` = #{id}
+    </update>
+
+
+    <select id="query" resultType="WxUserSessionPO">
+        select <include refid="table_columns"/>
+        from `wx_user_session`
+        where`user_id` = #{userId}
+    </select>
+
+
+
+</mapper>
