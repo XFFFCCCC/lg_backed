@@ -67,4 +67,4 @@ wx:
     secret: e9e845556787859e4da03a9a5d459ca3
     token: lsdjfhlpoweuWlkdnnOIUY
     aesKey: qjj6wQaXOzwdS55VigqEB3yEcfTLptZUm5K3UD83wU4
-    jsDomain: http://health.pcl.ac.cn/lg/wxmp
+    jsDomain: https://health.pcl.ac.cn/lg/wxmp

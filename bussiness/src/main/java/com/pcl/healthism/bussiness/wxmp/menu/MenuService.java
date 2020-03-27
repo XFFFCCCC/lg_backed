@@ -58,15 +58,26 @@ public class MenuService {
         //检测
         detectButton.setName("检测");
         WxMenuButton mapButton = new WxMenuButton();
-        mapButton.setName("深圳心理地图");
+        mapButton.setName("心理检测");
         mapButton.setType(WxConsts.MenuButtonType.VIEW);
-        mapButton.setUrl("https://www.jackren.cn/mental/ui/");
+        mapButton.setUrl("https://health.pcl.ac.cn/lg/wxmp/mentalsurvey");
 
         WxMenuButton physiqueButton = new WxMenuButton();
         physiqueButton.setName("体质检测");
         physiqueButton.setType(WxConsts.MenuButtonType.VIEW);
-        physiqueButton.setUrl("http://health.pcl.ac.cn/lg/wxmp/lglogin");
-        detectButton.setSubButtons(Lists.newArrayList(mapButton, physiqueButton));
+        physiqueButton.setUrl("https://health.pcl.ac.cn/lg/wxmp/lglogin");
+
+        WxMenuButton sleepButton = new WxMenuButton();
+        sleepButton.setName("睡眠评估");
+        sleepButton.setType(WxConsts.MenuButtonType.VIEW);
+        sleepButton.setUrl("https://health.pcl.ac.cn/lg/wxmp/sleepsurvey");
+
+        WxMenuButton habitButton = new WxMenuButton();
+        habitButton.setName("生活习惯");
+        habitButton.setType(WxConsts.MenuButtonType.VIEW);
+        habitButton.setUrl("https://health.pcl.ac.cn/lg/wxmp/habitsurvey");
+
+        detectButton.setSubButtons(Lists.newArrayList(mapButton, physiqueButton, sleepButton, habitButton));
 
         //我的
         mineButton.setName("我的");

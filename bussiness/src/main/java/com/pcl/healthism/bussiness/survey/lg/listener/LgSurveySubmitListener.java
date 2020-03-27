@@ -25,6 +25,9 @@ public class LgSurveySubmitListener implements ApplicationListener<SurveySubmitE
 
     @Override
     public void onApplicationEvent(SurveySubmitEvent surveySubmitEvent) {
+        if (surveySubmitEvent.getSurveyId() != 1 || surveySubmitEvent.getSurveyId() != 2) {
+            return;
+        }
         LgSurveyRecordPO recordPO = recordMapper.query(surveySubmitEvent.getUserId(), surveySubmitEvent.getSurveyId());
         if (recordPO == null) {
             log.error("not found record, event={}", surveySubmitEvent);

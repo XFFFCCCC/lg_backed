@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.CdcAnswerMapper">
+
+    <sql id="table_columns">
+        `id`, `open_id`, `survey_id`, `mobile`, `id_card`, `name`, `answer`,`timestamp`
+    </sql>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="CdcAnswerPO" keyProperty="id" >
+        insert into `cdc_answer`
+        (`open_id`,`survey_id`, `mobile`, `id_card`, `name`, `answer`,`timestamp`)
+        values
+        ( #{openId}, #{surveyId}, #{mobile}, #{idCard}, #{name}, #{answer}, #{timestamp})
+    </insert>
+
+    <!--查询-->
+    <select id="query" resultType="CdcAnswerPO">
+        select <include refid="table_columns"/>
+        from `cdc_answer`
+        where `id` = #{id}
+    </select>
+
+
+    <select id="queryByUserId" resultType="CdcAnswerPO">
+        select <include refid="table_columns"/>
+        from `cdc_answer`
+        where `open_id` = #{openId}
+    </select>
+
+</mapper>
