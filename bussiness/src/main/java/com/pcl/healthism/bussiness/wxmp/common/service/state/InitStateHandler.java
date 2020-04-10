@@ -20,7 +20,7 @@ public class InitStateHandler implements StateHandler {
 
     @Override
     public WxMpXmlOutMessage handler(WxMpXmlMessage message, WxSession session) {
-        return new WxTextBuilder().build(defaultTips(), message, null);
+        return new WxTextBuilder().build("您的留言已收录,将会推送到医生侧查看！\n" + defaultTips(), message, null);
     }
 
     @Override

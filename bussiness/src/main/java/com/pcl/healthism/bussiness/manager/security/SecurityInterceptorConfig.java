@@ -1,9 +1,8 @@
-package com.pcl.healthism.bussiness.common.security;
+package com.pcl.healthism.bussiness.manager.security;
 
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 
 @Component
 public class SecurityInterceptorConfig implements WebMvcConfigurer {

@@ -1,9 +1,9 @@
-package com.pcl.healthism.bussiness.usercenter;
+package com.pcl.healthism.bussiness.userhealth;
 
 import com.google.common.collect.Maps;
 import com.pcl.healthism.bussiness.common.tools.DateTool;
-import com.pcl.healthism.bussiness.usercenter.entity.Physique;
-import com.pcl.healthism.bussiness.usercenter.entity.Sex;
+import com.pcl.healthism.bussiness.userhealth.entity.Physique;
+import com.pcl.healthism.bussiness.common.entity.Sex;
 import com.pcl.healthism.bussiness.wxmp.common.entity.WxUser;
 import com.pcl.healthism.dao.mapper.UserHealthInfoHistoryMapper;
 import com.pcl.healthism.dao.mapper.UserHealthInfoMapper;

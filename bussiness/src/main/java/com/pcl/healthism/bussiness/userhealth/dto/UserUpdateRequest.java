@@ -1,4 +1,4 @@
-package com.pcl.healthism.bussiness.usercenter.dto;
+package com.pcl.healthism.bussiness.userhealth.dto;
 
 import lombok.Data;
 

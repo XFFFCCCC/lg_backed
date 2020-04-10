@@ -1,6 +1,6 @@
 package com.pcl.healthism.bussiness.manager.impl;
 
-import com.pcl.healthism.bussiness.common.security.Manager;
+import com.pcl.healthism.bussiness.manager.security.Manager;
 import com.pcl.healthism.bussiness.manager.LoginService;
 import com.pcl.healthism.bussiness.manager.dto.login.LoginRequest;
 import com.pcl.healthism.bussiness.manager.dto.login.LoginResult;

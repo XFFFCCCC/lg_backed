@@ -1,4 +1,4 @@
-package com.pcl.healthism.bussiness.common.security;
+package com.pcl.healthism.bussiness.manager.security;
 
 public class ManagerContext {
     private final static ThreadLocal<String> MANAGER = ThreadLocal.withInitial(() -> "");

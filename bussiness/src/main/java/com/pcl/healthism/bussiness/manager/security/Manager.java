@@ -1,4 +1,4 @@
-package com.pcl.healthism.bussiness.common.security;
+package com.pcl.healthism.bussiness.manager.security;
 
 import com.google.common.collect.Maps;
 

@@ -1,4 +1,4 @@
-package com.pcl.healthism.bussiness.usercenter.entity;
+package com.pcl.healthism.bussiness.userhealth.entity;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Maps;

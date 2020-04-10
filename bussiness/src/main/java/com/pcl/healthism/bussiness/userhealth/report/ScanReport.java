@@ -1,4 +1,4 @@
-package com.pcl.healthism.bussiness.usercenter.report;
+package com.pcl.healthism.bussiness.userhealth.report;
 
 import com.pcl.healthism.bussiness.common.config.RobotConfig;
 import com.pcl.healthism.bussiness.common.tools.FileTool;

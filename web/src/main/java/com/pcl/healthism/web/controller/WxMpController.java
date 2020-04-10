@@ -4,7 +4,8 @@ import com.pcl.healthism.bussiness.event.EventRecordRequest;
 import com.pcl.healthism.bussiness.event.EventService;
 import com.pcl.healthism.bussiness.usercenter.UserCenterService;
 import com.pcl.healthism.bussiness.usercenter.dto.UserModifyRequest;
-import com.pcl.healthism.bussiness.usercenter.dto.UserUpdateRequest;
+import com.pcl.healthism.bussiness.userhealth.dto.UserUpdateRequest;
+import com.pcl.healthism.bussiness.userhealth.UserHealthService;
 import com.pcl.healthism.bussiness.wxmp.common.service.AccessTokenService;
 import com.pcl.healthism.web.controller.dto.Response;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +22,7 @@ public class WxMpController {
 
     private final EventService eventService;
     private final UserCenterService userCenterService;
+    private final UserHealthService userHealthService;
     private final AccessTokenService accessTokenService;
 
 
@@ -57,7 +59,7 @@ public class WxMpController {
 
     @PostMapping("/recordhealthinfo")
     public Object recordHealthInfo(@RequestBody UserUpdateRequest request) {
-        if (userCenterService.updateHealthInfo(request)) {
+        if (userHealthService.updateHealthInfo(request)) {
             return Response.success("ok");
         }
         return Response.fail("update failed");
@@ -73,7 +75,7 @@ public class WxMpController {
 
     @GetMapping("/gethealthinfo")
     public Object queryHealthInfo(@RequestParam("openId") String openId) {
-        return Response.success(userCenterService.queryHealth(openId));
+        return Response.success(userHealthService.queryHealth(openId));
     }
 
     @GetMapping("/userinfo")
