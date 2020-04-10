@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Configuration status="WARN" monitorInterval="60">
     <Properties>
-        <Property name="pattern" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} %m (%F:%L)%n"/>
+        <Property name="pattern" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} %m %l%n"/>
         <Property name="appName" value="lg-hospital"/>
         <Property name="logPath" value="${sys:user.dir}/logs/${appName}"/>
     </Properties>

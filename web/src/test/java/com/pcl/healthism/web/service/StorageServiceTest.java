@@ -26,6 +26,7 @@ public class StorageServiceTest extends BaseTest {
         for (int i =0 ; i < fileCounts; i++) {
             service.submit(() -> {
                 String name = storageService.put(new byte[100 * 1024]);
+                System.out.println(storageService.getUrl(name));
                 System.out.println("file name: " + name);
                 counter.incrementAndGet();
             });

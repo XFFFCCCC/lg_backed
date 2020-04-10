@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS `cdc_answer` (
   `answer` varchar(10240) NOT NULL DEFAULT '' COMMENT '问卷答案',
   `timestamp` BIGINT(15) NOT NULL DEFAULT '0' COMMENT '添加时间戳',
   PRIMARY KEY (`id`),
-  KEY `user` (`user_id`)
+  KEY `user` (`open_id`)
 ) CHARSET=utf8mb4;
 
 

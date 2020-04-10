@@ -70,7 +70,7 @@ wx:
     secret: b001d2dbd198673a4e9a8f0f85ed9de9
     token: lsdjfhlpoweuWlkdnnOIUY
     aesKey: qjj6wQaXOzwdS55VigqEB3yEcfTLptZUm5K3UD83wU4
-    jsDomain: http://d4a7e2d5.jp.ngrok.io
+    jsDomain: https://fcf998fc.ngrok.io
     # 存储配置redis(可选)
     #config-storage.type = redis
     #config-storage.redis.host = 127.0.0.1

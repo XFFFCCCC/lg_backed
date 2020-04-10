@@ -59,7 +59,7 @@ public class WxUser {
     private String qrSceneStr;
 
     //手机号码
-    private String userMobile;
+    private String userMobile="";
 
     public  boolean emptyUser () {
         return this == NULL;

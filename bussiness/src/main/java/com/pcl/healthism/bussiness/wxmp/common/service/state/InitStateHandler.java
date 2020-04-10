@@ -1,6 +1,8 @@
 package com.pcl.healthism.bussiness.wxmp.common.service.state;
 
+import com.pcl.healthism.bussiness.usercenter.wxmessage.WxLeaveMessageService;
 import com.pcl.healthism.bussiness.wxmp.callback.builder.WxTextBuilder;
+import com.pcl.healthism.bussiness.wxmp.callback.entitys.WxMessage;
 import com.pcl.healthism.bussiness.wxmp.common.entity.WxUserState;
 import com.pcl.healthism.bussiness.wxmp.common.service.StateHandler;
 import com.pcl.healthism.bussiness.wxmp.common.service.session.WxSession;
@@ -13,6 +15,8 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class InitStateHandler implements StateHandler {
 
+    private final WxLeaveMessageService leaveMessageService;
+
     @Override
     public WxUserState type() {
         return WxUserState.INIT;
@@ -20,7 +24,8 @@ public class InitStateHandler implements StateHandler {
 
     @Override
     public WxMpXmlOutMessage handler(WxMpXmlMessage message, WxSession session) {
-        return new WxTextBuilder().build("您的留言已收录,将会推送到医生侧查看！\n" + defaultTips(), message, null);
+        leaveMessageService.save(WxMessage.from(message), session);
+        return new WxTextBuilder().build("您的留言已收录！\n" + defaultTips(), message, null);
     }
 
     @Override

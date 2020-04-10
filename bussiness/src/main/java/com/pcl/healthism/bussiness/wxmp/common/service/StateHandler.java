@@ -19,6 +19,6 @@ public interface StateHandler {
     }
 
     default String defaultTips() {
-        return "上报健康记录，请先单击菜单'上报-xx记录，即可记录情绪、食物或活动'。操作或选项输入方式可选择语音或文字";
+        return "若上报健康记录，请先单击菜单'上报-xx记录，即可记录情绪、食物或活动'。操作或选项输入方式可选择语音或文字";
     }
 }

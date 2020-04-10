@@ -4,6 +4,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.io.ByteStreams;
 import com.pcl.healthism.bussiness.common.config.RobotConfig;
 import com.pcl.healthism.bussiness.common.service.storage.StorageService;
+import com.pcl.healthism.bussiness.common.tools.StringTool;
 import io.minio.MinioClient;
 import okhttp3.ConnectionPool;
 import okhttp3.OkHttpClient;
@@ -49,9 +50,22 @@ public class MinioStorageServiceImpl implements StorageService {
 
     private String realObjectName(String key) {
         int len = key.length();
+        int id = key.indexOf('.');
+        if (id >= 0) {
+            len = id;
+        }
         return String.format("%c/%c/%c/", key.charAt(len-3), key.charAt(len-2), key.charAt(len-1)) + key;
     }
 
+    private String fileName(String key, String extension) {
+        if (StringTool.isEmpty(extension)) {
+            return key;
+        }
+        if (extension.startsWith(".")) {
+            return key + extension;
+        }
+        return key + "." + extension;
+    }
 
     private void initMinio() throws Exception {
         if (!client.bucketExists(bucketName)) {
@@ -61,44 +75,61 @@ public class MinioStorageServiceImpl implements StorageService {
     }
 
     @Override
-    public String put(byte[] data)  {
+    public String put(byte[] data, String extension) {
         Preconditions.checkArgument(data != null, "data shouldn't be null");
         Preconditions.checkState(client != null, "minio client not initialized");
         String objectName = KeyGenerator.JUUID.get();
         try {
             InputStream in = new ByteArrayInputStream(data);
-            client.putObject(bucketName, realObjectName(objectName), in, (long)data.length,null, null,"application/octet-stream");
+            String fileName = fileName(realObjectName(objectName), extension);
+            client.putObject(bucketName, fileName, in, (long)data.length,null, null,"application/octet-stream");
+            return fileName(objectName, extension);
         } catch (Exception e) {
-            e.printStackTrace();
+            throw new IllegalStateException(e);
         }
-        return objectName;
     }
 
     @Override
-    public String put(String filePath) {
+    public String put(String filePath, String extension) {
         File file = new File(filePath);
         if (!file.exists()) {
             throw new IllegalArgumentException("file not found");
         }
         try {
-            return put(new FileInputStream(file), file.length());
+            return put(new FileInputStream(file), file.length(), extension);
         } catch (FileNotFoundException e) {
             throw new IllegalArgumentException(e);
         }
     }
 
     @Override
-    public String put(InputStream stream, long size) {
+    public String put(InputStream stream, long size, String extension) {
         Preconditions.checkArgument(stream != null, "data shouldn't be null");
         Preconditions.checkState(client != null, "minio client not initialized");
         String objectName = KeyGenerator.JUUID.get();
         try {
-            client.putObject(bucketName, realObjectName(objectName), stream, size,null, null,"application/octet-stream");
-            return objectName;
+            String fileName = fileName(realObjectName(objectName), extension);
+            client.putObject(bucketName, fileName, stream, size,null, null,"application/octet-stream");
+            return  fileName(objectName, extension);
         } catch (Exception e) {
             logger.error("save object to minio error", e);
             throw new IllegalStateException(e);
         }
+    }
+
+    @Override
+    public String put(byte[] data)  {
+        return put(data, "");
+    }
+
+    @Override
+    public String put(String filePath) {
+        return put(filePath, "");
+    }
+
+    @Override
+    public String put(InputStream stream, long size) {
+        return put(stream, size, "");
     }
 
     @Override
@@ -140,6 +171,16 @@ public class MinioStorageServiceImpl implements StorageService {
         Preconditions.checkState(client != null, "minio client not initialized");
         try {
             return client.getObjectUrl(bucketName, realObjectName(key));
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    @Override
+    public String getPath(String key) {
+        Preconditions.checkState(client != null, "minio client not initialized");
+        try {
+            return realObjectName(key);
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
