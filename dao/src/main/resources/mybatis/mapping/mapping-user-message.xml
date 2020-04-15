@@ -48,10 +48,10 @@
     </select>
 
     <select id="statistic" resultType="UserMessageStatisticPO">
-        select `user_id`,`user_mobile`, count(*) as `count`
+        select `user_id`, MAX(`user_mobile`) as `user_mobile`, count(*) as `count`
         from `user_message`
         where `status` = 0
-        group by `user_id`,`user_mobile`
+        group by `user_id`
     </select>
 
     <select id="statisticDoctor" resultType="UserMessageStatisticPO">
