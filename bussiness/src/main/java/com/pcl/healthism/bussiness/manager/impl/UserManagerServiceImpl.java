@@ -66,7 +66,10 @@ public class UserManagerServiceImpl implements UserManagerService {
         UserList userList = new UserList();
         for (UserMessageStatisticPO item : statisticPOS) {
             WxUser wxUser = wxUserService.get(item.getUserId());
-            userList.addUser(item.getUserId(), !wxUser.emptyUser() ? wxUser.getNickname() : item.getUserMobile(), item.getCount());
+            userList.addUser(item.getUserId(),
+                    !wxUser.emptyUser() ? wxUser.getNickname() : item.getUserMobile(),
+                    item.getCount(),
+                    !wxUser.emptyUser() ?wxUser.getHeadImgUrl() : "");
         }
         return userList;
     }
@@ -77,7 +80,10 @@ public class UserManagerServiceImpl implements UserManagerService {
         for (UserMessageStatisticPO item : statisticPOS) {
             WxUser wxUser = wxUserService.get(item.getUserId());
             if (wxUser != WxUser.NULL) {
-                userList.addUser(item.getUserId(), !wxUser.emptyUser() ? wxUser.getNickname() : item.getUserMobile(), item.getCount());
+                userList.addUser(item.getUserId(),
+                        !wxUser.emptyUser() ? wxUser.getNickname() : item.getUserMobile(),
+                        item.getCount(),
+                        !wxUser.emptyUser() ? wxUser.getHeadImgUrl() : "");
             }
         }
         return userList;
@@ -183,7 +189,7 @@ public class UserManagerServiceImpl implements UserManagerService {
             int date = Integer.valueOf(localDate.format(YYYYMMDD_FROMAT));
             List<UserReportPO> reportPOS = reportMappper.queryDailyReport(userId, date);
             reportPOS.forEach(r -> {
-                summary.addItem(date + "", formatUrl(r.getReportUrl()));
+                summary.addItem(date + "", r.getReportUrl());
             });
             localDate = localDate.plusDays(1);
             end = date;
@@ -191,7 +197,7 @@ public class UserManagerServiceImpl implements UserManagerService {
         //添加周报
         List<UserReportPO> reportPOS = reportMappper.queryWeekReport(userId, start, end);
         if (!reportPOS.isEmpty()) {
-            summary.addItem("最近周报", formatUrl(reportPOS.get(0).getReportUrl()));
+            summary.addItem("最近周报", reportPOS.get(0).getReportUrl());
         }
         return summary;
     }
@@ -285,5 +291,17 @@ public class UserManagerServiceImpl implements UserManagerService {
             return "";
         }
         return robotConfig.getDomain() + "/hospital/static/" + url.substring(index + DATA_PATH.length());
+    }
+
+    @Override
+    public String postOneMessageToUser(String userId) {
+        List<ManagerMessagePO> pos = managerMessageMapper.queryPosted("manager", userId, 0);
+        if (pos.isEmpty()) {
+            return null;
+        }
+        ManagerMessagePO po = pos.get(0);
+        po.setPosted(1);
+        managerMessageMapper.update(po);
+        return po.getText();
     }
 }

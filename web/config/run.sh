@@ -22,7 +22,7 @@ start(){
      GC_METHOD="-XX:+UseConcMarkSweepGC -XX:+UseParNewGC -XX:+DisableExplicitGC"
      GC_SIZE="-Xmx2g -Xms2g -XX:NewRatio=1"
      GC_LOG="-XX:+PrintGC -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintHeapAtGC -Xloggc:logs/gc.log"
-     JAVA_DEBUG="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5888"
+     JAVA_DEBUG="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=8001"
      exec java $TIME_ZONE $JAVA_DEBUG ${GC_SIZE} ${GC_METHOD} ${GC_LOG} -jar health-lg-hospital-backend-0.0.1-SNAPSHOT.jar
   }
 

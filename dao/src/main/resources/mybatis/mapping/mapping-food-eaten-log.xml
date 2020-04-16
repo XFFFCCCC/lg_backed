@@ -29,7 +29,10 @@
     <select id="queryWithGps" resultType="FoodEatenLogPO">
         select <include refid="table_columns"/>
         from `food_eaten_log`
-        where `user_id` = #{userId} AND `status` = 0
+        where `status` = 0
+            <if test="userId != null">
+                AND `user_id` = #{userId}
+            </if>
             <if test="beiginTimeMilis != null and endTimeMilis !=null">
             AND `log_timestamp` BETWEEN #{beiginTimeMilis} AND #{endTimeMilis}
             </if>

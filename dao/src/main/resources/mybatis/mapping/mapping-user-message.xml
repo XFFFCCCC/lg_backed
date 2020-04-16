@@ -55,12 +55,12 @@
     </select>
 
     <select id="statisticDoctor" resultType="UserMessageStatisticPO">
-        select t0.user_id,t0.user_mobile, count(*) as `count`
+        select t0.user_id, MAX(`user_mobile`) as `user_mobile`, count(*) as `count`
         from `user_message` t0
         JOIN `user_role` t1
         ON t0.user_id = t1.user_id
         where t0.status = 0 and t1.role = 2
-        group by t0.user_id,t0.user_mobile
+        group by t0.user_id
     </select>
 
 </mapper>

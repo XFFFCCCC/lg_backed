@@ -1,10 +1,6 @@
 package com.pcl.healthism.bussiness.manager;
 
 import com.pcl.healthism.bussiness.manager.dto.*;
-import com.pcl.healthism.dao.po.FoodEatenLogPO;
-import com.pcl.healthism.dao.po.UserEatenLogPO;
-
-import java.util.List;
 
 public interface UserManagerService {
 
@@ -27,4 +23,6 @@ public interface UserManagerService {
     UserEatenLog getUserEatenLog(EatenLogRequest request);
 
     String deleteEatenLog(DelEatenLogRequest request);
+
+    String postOneMessageToUser(String userId);
 }
