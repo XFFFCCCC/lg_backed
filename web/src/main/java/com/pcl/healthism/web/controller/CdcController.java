@@ -1,8 +1,8 @@
 package com.pcl.healthism.web.controller;
 
 
-import com.pcl.healthism.bussiness.survey.temp.CdcAnswer;
-import com.pcl.healthism.bussiness.survey.temp.CdcService;
+import com.pcl.healthism.bussiness.survey.cdc.CdcAnswer;
+import com.pcl.healthism.bussiness.survey.cdc.CdcService;
 import com.pcl.healthism.web.controller.dto.Response;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

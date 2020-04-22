@@ -1,4 +1,4 @@
-package com.pcl.healthism.bussiness.survey.temp;
+package com.pcl.healthism.bussiness.survey.cdc;
 
 import com.pcl.healthism.bussiness.common.tools.JsonTool;
 import com.pcl.healthism.bussiness.common.tools.StringTool;

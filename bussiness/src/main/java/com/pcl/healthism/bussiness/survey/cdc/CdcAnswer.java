@@ -1,4 +1,4 @@
-package com.pcl.healthism.bussiness.survey.temp;
+package com.pcl.healthism.bussiness.survey.cdc;
 
 import lombok.Data;
 
