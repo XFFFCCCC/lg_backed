@@ -35,7 +35,7 @@ public class LocationHandler extends AbstractHandler {
             saveUserGPSSession(wxMessage);
         }
 
-        List<ManagerMessagePO> pos = messageMapper.queryPosted("manager", wxMessage.getFromUser(), 0);
+        List<ManagerMessagePO> pos = messageMapper.queryPosted(null, wxMessage.getFromUser(), 0);
         if (pos.isEmpty()) {
             return null;
         }

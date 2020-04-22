@@ -39,7 +39,10 @@
     <select id="queryPosted" resultType="ManagerMessagePO">
         select <include refid="table_columns"/>
         from `manager_message`
-        where `user_id` = #{userId} and `manager_id` = #{managerId}
+        where `user_id` = #{userId}
+                <if test="managerId != null">
+                    and `manager_id` = #{managerId}
+                </if>
                 and `status` = 0
                 and `posted` = #{posted}
         order by add_timestamp_mils

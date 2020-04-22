@@ -17,8 +17,7 @@
 
     <update id="update" parameterType="UserReportPO">
         update `user_report`
-        set `status` = #{status},
-            `has_replied` = #{hasReplied},
+        set
             `mod_timestamp_mils` = #{modTimestampMils}
         where `id` = #{id}
     </update>

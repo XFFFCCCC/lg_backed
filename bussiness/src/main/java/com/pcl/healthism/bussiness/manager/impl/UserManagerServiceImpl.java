@@ -91,11 +91,11 @@ public class UserManagerServiceImpl implements UserManagerService {
 
     @Override
     public UserMessage getUserMessage(UserMessageRequest request) {
-        if( ManagerContext.getManager().equals(Manager.DEVELOP.getName())) {
+        //if( ManagerContext.getManager().equals(Manager.DEVELOP.getName())) {
             return innerGetUserMessage(request);
-        } else {
-            return getDoctorSuggests(request);
-        }
+//        } else {
+//            return getDoctorSuggests(request);
+//        }
     }
 
     private UserMessage getDoctorSuggests(UserMessageRequest request) {
@@ -104,6 +104,11 @@ public class UserManagerServiceImpl implements UserManagerService {
         long end = System.currentTimeMillis();
 
         UserMessage userMessage = new UserMessage();
+
+        //用户发的消息
+        List<UserMessagePO> messagePOS = messageMapper.query(request.getUserId(), start, end);
+        messagePOS.forEach(m -> userMessage.addMessage(m.getUserId(), m.getType(), m.getText(),
+                m.getUrl(), m.getAddTimestampMils(), m.getId(), m.getHasReplied() == 1));
 
         //管理员回复的消息
         List<ManagerMessagePO> managerMessagePOS = managerMessageMapper.query(ManagerContext.getManager(), request.getUserId(), start, end);
@@ -170,6 +175,7 @@ public class UserManagerServiceImpl implements UserManagerService {
         messagePO.setAddTimestampMils(System.currentTimeMillis());
         messagePO.setModTimestampMils(System.currentTimeMillis());
         managerMessageMapper.insert(messagePO);
+
 
         //doctor角色才发给用户 发送给用户
         if (ManagerContext.getManager().equals(Manager.DOCTOR.getName())) {
@@ -275,7 +281,7 @@ public class UserManagerServiceImpl implements UserManagerService {
         //用户发的消息
         List<UserMessagePO> messagePOS = messageMapper.query(request.getUserId(), start, end);
         messagePOS.forEach(m -> userMessage.addMessage(m.getUserId(), m.getType(), m.getText(),
-                urlFormat(m.getUrl()), m.getAddTimestampMils(), m.getId(), m.getHasReplied() == 1));
+                m.getUrl(), m.getAddTimestampMils(), m.getId(), m.getHasReplied() == 1));
         //管理员回复的消息
         List<ManagerMessagePO> managerMessagePOS = managerMessageMapper.query(ManagerContext.getManager(), request.getUserId(), start, end);
         managerMessagePOS.forEach(m -> userMessage.addMessage(m.getManagerId(), 1, m.getText(), "", m.getAddTimestampMils(), m.getId(), true));
