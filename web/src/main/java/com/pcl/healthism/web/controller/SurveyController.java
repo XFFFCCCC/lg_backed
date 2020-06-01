@@ -108,4 +108,8 @@ public class SurveyController {
         return lgSurveyJdbc.queryByTime(DateTool.ymdString2unixTimestamp(begin), DateTool.ymdString2unixTimestamp(end));
     }
 
+    @GetMapping(value = "/data/history")
+    public Object queryPhysique(@RequestParam("idCard") String idCard) {
+        return lgSurveyService.queryPhysique(idCard);
+    }
 }

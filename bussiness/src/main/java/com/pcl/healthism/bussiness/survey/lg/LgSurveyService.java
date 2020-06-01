@@ -55,6 +55,16 @@ public class LgSurveyService {
         return LgSurveyResult.from(record.getLogTimestampMils(), record.getPhysique(), map);
     }
 
+    public LgSurveyResult queryPhysique(String idCard) {
+        Preconditions.checkArgument(!StringTool.isEmpty(idCard) && idCard.length() == 18, "参数错误");
+        LgSurveyRequest request = new LgSurveyRequest();
+        request.setIdCard(idCard);
+        request.setSurveyId(2);  //女性surveyId 为2
+        int sexBit = idCard.charAt(16) - '0';
+        if (sexBit % 2 == 1) request.setSurveyId(1); //男性surveyId 为1
+        return query(request);
+    }
+
 
     public LoginResponse loginWithOpenId(OpenIdLoginRequest request) {
         if (StringTool.isEmpty(request.getOpenId())
@@ -112,4 +122,6 @@ public class LgSurveyService {
     private LgSurveyRecordPO get(LgSurveyRequest request) {
         return recordMapper.query(request.getIdCard(), request.getSurveyId());
     }
+
+
 }
