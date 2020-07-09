@@ -17,4 +17,12 @@
           #{physique}, #{scoreJson}, #{logTimestampMils})
     </insert>
 
+    <select id="queryLatest" resultType="LgSurveyRecordHistoryPO">
+        select <include refid="table_columns"></include>
+        from `lg_survey_record_history`
+        where `id_card` = #{idCard} and `survey_id` =#{surveyId}
+        order by `id` desc
+        limit 1
+    </select>
+
 </mapper>

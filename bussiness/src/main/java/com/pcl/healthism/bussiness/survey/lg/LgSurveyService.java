@@ -3,17 +3,19 @@ package com.pcl.healthism.bussiness.survey.lg;
 import com.google.common.base.Preconditions;
 import com.pcl.healthism.bussiness.common.tools.JsonTool;
 import com.pcl.healthism.bussiness.common.tools.StringTool;
-import com.pcl.healthism.bussiness.survey.lg.dto.LgSurveyRequest;
-import com.pcl.healthism.bussiness.survey.lg.dto.LgSurveyResult;
-import com.pcl.healthism.bussiness.survey.lg.dto.LoginResponse;
-import com.pcl.healthism.bussiness.survey.lg.dto.OpenIdLoginRequest;
+import com.pcl.healthism.bussiness.survey.base.entity.Answer;
+import com.pcl.healthism.bussiness.survey.lg.dto.*;
+import com.pcl.healthism.dao.mapper.LgSurveyRecordHistoryMapper;
 import com.pcl.healthism.dao.mapper.LgSurveyRecordMapper;
 import com.pcl.healthism.dao.mapper.SurveyInfoMapper;
+import com.pcl.healthism.dao.po.LgSurveyRecordHistoryPO;
 import com.pcl.healthism.dao.po.LgSurveyRecordPO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -23,6 +25,8 @@ public class LgSurveyService {
     private final LgSurveyRecordMapper recordMapper;
     private final SurveyInfoMapper surveyInfoMapper;
     private final static HashMap<String, Double> SCORE_TYPE = new HashMap<>();
+    private final static List<Answer> ANSWER_TYPE = new ArrayList<>();
+    private final LgSurveyRecordHistoryMapper lgSurveyRecordHistoryMapper;
 
     public LoginResponse login(LgSurveyRequest request) {
         if (!checkParams(request)) {
@@ -55,14 +59,18 @@ public class LgSurveyService {
         return LgSurveyResult.from(record.getLogTimestampMils(), record.getPhysique(), map);
     }
 
-    public LgSurveyResult queryPhysique(String idCard) {
+    public LgSurveyTransfer queryPhysique(String idCard) {
         Preconditions.checkArgument(!StringTool.isEmpty(idCard) && idCard.length() == 18, "参数错误");
-        LgSurveyRequest request = new LgSurveyRequest();
-        request.setIdCard(idCard);
-        request.setSurveyId(2);  //女性surveyId 为2
+        int surveyId = 2;
         int sexBit = idCard.charAt(16) - '0';
-        if (sexBit % 2 == 1) request.setSurveyId(1); //男性surveyId 为1
-        return query(request);
+        if (sexBit % 2 == 1) surveyId = 1; //男性surveyId 为1
+        LgSurveyRecordHistoryPO historyPO = lgSurveyRecordHistoryMapper.queryLatest(idCard, surveyId);
+        if (historyPO == null) return LgSurveyTransfer.EMPTY;
+        Map<String, Double> map = JsonTool.parse(historyPO.getScoreJson() , SCORE_TYPE.getClass());
+        LgSurveyTransfer transfer = new LgSurveyTransfer();
+        transfer.setResult(LgSurveyResult.from(historyPO.getLogTimestampMils(), historyPO.getPhysique(), map));
+        transfer.setAnswers(JsonTool.parse(historyPO.getAnswerJson(), ANSWER_TYPE.getClass()));
+        return transfer;
     }
 
 

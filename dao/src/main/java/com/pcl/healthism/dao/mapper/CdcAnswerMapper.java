@@ -13,4 +13,6 @@ public interface CdcAnswerMapper {
 
 
     List<CdcAnswerPO> queryByUserId(@Param("openId") long openId);
+
+    CdcAnswerPO queryLatest(@Param("idCard") String idCard, @Param("surveyId") int surveyId);
 }

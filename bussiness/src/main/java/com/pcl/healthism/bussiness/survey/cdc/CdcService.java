@@ -7,10 +7,7 @@ import com.pcl.healthism.dao.po.CdcAnswerPO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -18,6 +15,7 @@ public class CdcService {
 
     private final CdcAnswerMapper cdcAnswerMapper;
     private Map<String, Set<Integer>> answerHashCode = new HashMap<>();
+    private final static List<CdcHabit.Question> HABIT_TYPE = new ArrayList<>();
 
     public long submitAnswer(CdcAnswer answer) {
         if (StringTool.isEmpty(answer.getIdCard())) {
@@ -39,6 +37,26 @@ public class CdcService {
         cdcAnswerMapper.insert(answerPO);
         return answerPO.getId();
 
+    }
+
+    public CdcHabit queryHabit(String idCard) {
+        return query(idCard, 1101);
+    }
+
+    private CdcHabit query(String idCard, int surveyId) {
+        if (StringTool.isEmpty(idCard)) {
+            throw new IllegalArgumentException("用户不存在");
+        }
+        CdcAnswerPO answerPO = cdcAnswerMapper.queryLatest(idCard, surveyId);
+        if (answerPO == null) return CdcHabit.EMPTY;
+        CdcHabit result = new CdcHabit();
+        result.setTimestamp(answerPO.getTimestamp());
+        result.setAnswers(JsonTool.parse(answerPO.getAnswer(), HABIT_TYPE.getClass()));
+        return  result;
+    }
+
+    public CdcHabit querySleep(String idCard) {
+        return query(idCard, 1102);
     }
 
 }

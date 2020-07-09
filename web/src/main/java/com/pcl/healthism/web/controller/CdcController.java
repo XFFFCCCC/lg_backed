@@ -20,4 +20,14 @@ public class CdcController {
     public Object queryUserInfo(@RequestBody CdcAnswer cdcAnswer) {
         return Response.success(cdcService.submitAnswer(cdcAnswer));
     }
+
+    @GetMapping(value = "/survey/habit")
+    public Object queryHabit(@RequestParam("idCard") String idCard) {
+        return cdcService.queryHabit(idCard);
+    }
+
+    @GetMapping(value = "/survey/sleep")
+    public Object querySleep(@RequestParam("idCard") String idCard) {
+        return cdcService.querySleep(idCard);
+    }
 }

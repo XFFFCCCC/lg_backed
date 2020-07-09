@@ -28,4 +28,12 @@
         where `open_id` = #{openId}
     </select>
 
+    <select id="queryLatest" resultType="CdcAnswerPO">
+        select <include refid="table_columns"/>
+        from `cdc_answer`
+        where `id_card` = #{idCard} and `survey_id` = #{surveyId}
+        order by `id` desc
+        limit 1
+    </select>
+
 </mapper>
