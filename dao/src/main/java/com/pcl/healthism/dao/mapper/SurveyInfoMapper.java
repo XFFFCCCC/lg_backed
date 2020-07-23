@@ -4,10 +4,13 @@ import com.pcl.healthism.dao.po.*;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public interface SurveyInfoMapper {
 
     int addAnswer(AnswerPO answerInfoPO);
+
+    List<AnswerPO> queryAnswer(@Param("surveyId") int surveyId);
 
     ArrayList<QuestionPO> queryQuestions(@Param("id") int id);
 

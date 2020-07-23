@@ -112,4 +112,9 @@ public class SurveyController {
     public Object queryPhysique(@RequestParam("idCard") String idCard) {
         return lgSurveyService.queryPhysique(idCard);
     }
+
+    @GetMapping(value = "/data/mental")
+    public Object queryMental(@RequestParam("idCard") String idCard) {
+        return lgSurveyService.queryMental(idCard);
+    }
 }

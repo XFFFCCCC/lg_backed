@@ -29,23 +29,23 @@ public class MentalScoreService {
     public MentalResult calculate(List<Answer> answers) {
         double anxietyScore = answers.stream()
                 .filter(l -> l.getQuestionId() <= 20)
-                .map(l -> Arrays.binarySearch(ANXIETY_REVERSE, l.getOptionId()) >=0 ? 5 - l.getOptionId() : l.getOptionId())
+                .map(l -> Arrays.binarySearch(ANXIETY_REVERSE, l.getQuestionId()) >=0 ? 5 - l.getOptionId() : l.getOptionId())
                 .reduce(0, Integer::sum) * 1.25 + 0.0001;
 
         double depressionScore = answers.stream()
                 .filter(l -> l.getQuestionId() > 20)
-                .map(l -> Arrays.binarySearch(DEPRESSION_REVERSE, l.getOptionId()) >=0 ? 5 - l.getOptionId() : l.getOptionId())
+                .map(l -> Arrays.binarySearch(DEPRESSION_REVERSE, l.getQuestionId()) >=0 ? 5 - l.getOptionId() : l.getOptionId())
                 .reduce(0, Integer::sum) * 1.25 + 0.0001;
 
         MentalResult result = new MentalResult();
         result.setAnxietyScore(anxietyScore);
         result.setDepressionScore(depressionScore);
 
-        Stream.of(ANXIETY_LEVEL).filter(l -> l.h >= anxietyScore && l.l <= anxietyScore)
+        Stream.of(ANXIETY_LEVEL).filter(l -> l.h >= (int)anxietyScore && l.l <= (int)anxietyScore)
                 .findFirst()
                 .ifPresent(value -> result.setAnxietyDesc(value.desc));
 
-        Stream.of(DEPRESSION_LEVEL).filter(l -> l.h >= depressionScore && l.l <= depressionScore)
+        Stream.of(DEPRESSION_LEVEL).filter(l -> l.h >= (int)depressionScore && l.l <= (int)depressionScore)
                 .findFirst()
                 .ifPresent(value -> result.setDepressionDesc(value.desc));
 

@@ -10,6 +10,6 @@ public class AnswerPO {
     private String userId;                      // 用户Id
     private int surveyId;                       // 问卷Id
     private int questionId;                     // 问题Id
-    private int optionId;                       // 选项Id
+    private int answerId;                       // 选项Id
     private long investTimeStamp;              // 参与答题的时间戳
 }

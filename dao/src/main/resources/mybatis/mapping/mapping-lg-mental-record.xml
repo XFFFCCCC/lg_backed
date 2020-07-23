@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.LgMentalRecordMapper">
+
+    <sql id="table_columns">
+        `id`,   `survey_id` ,  `id_card`,  `log_timestamp_mils`,
+        `score_json`, `add_timestamp_mils`, `mod_timestamp_mils`
+    </sql>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="LgMentalRecordPO" keyProperty="id" >
+        insert into `lg_mental_record`
+        (   `survey_id` ,  `id_card`,  `log_timestamp_mils`,
+          `score_json`, `add_timestamp_mils`, `mod_timestamp_mils`)
+         values
+        (  #{surveyId},  #{idCard},  #{logTimestampMils},
+           #{scoreJson}, #{addTimestampMils}, #{modTimestampMils})
+    </insert>
+
+
+    <select id="query" resultType="LgMentalRecordPO">
+        select <include refid="table_columns"/>
+        from `lg_mental_record`
+        where `id_card` = #{idCard} AND `survey_id` = #{surveyId}
+    </select>
+
+
+    <update id="update" parameterType="LgSurveyRecordPO">
+        update `lg_mental_record`
+        SET
+            `score_json` = #{scoreJson},
+            `log_timestamp_mils` = #{logTimestampMils},
+            `mod_timestamp_mils` = #{modTimestampMils}
+        where `id` = #{id}
+    </update>
+
+    <delete id="delete">
+        delete from `lg_mental_record`
+        where `id_card` = #{idCard} AND `survey_id` = #{surveyId}
+    </delete>
+
+</mapper>

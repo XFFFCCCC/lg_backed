@@ -5,9 +5,11 @@ import com.pcl.healthism.bussiness.common.tools.JsonTool;
 import com.pcl.healthism.bussiness.common.tools.StringTool;
 import com.pcl.healthism.bussiness.survey.base.entity.Answer;
 import com.pcl.healthism.bussiness.survey.lg.dto.*;
+import com.pcl.healthism.dao.mapper.LgMentalRecordHistoryMapper;
 import com.pcl.healthism.dao.mapper.LgSurveyRecordHistoryMapper;
 import com.pcl.healthism.dao.mapper.LgSurveyRecordMapper;
 import com.pcl.healthism.dao.mapper.SurveyInfoMapper;
+import com.pcl.healthism.dao.po.LgMentalRecordHistoryPO;
 import com.pcl.healthism.dao.po.LgSurveyRecordHistoryPO;
 import com.pcl.healthism.dao.po.LgSurveyRecordPO;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +28,9 @@ public class LgSurveyService {
     private final SurveyInfoMapper surveyInfoMapper;
     private final static HashMap<String, Double> SCORE_TYPE = new HashMap<>();
     private final static List<Answer> ANSWER_TYPE = new ArrayList<>();
+    private final static LgMentalTransfer.Result MENTAL_RESULT_TYPE = new LgMentalTransfer.Result();
     private final LgSurveyRecordHistoryMapper lgSurveyRecordHistoryMapper;
+    private final LgMentalRecordHistoryMapper mentalRecordHistoryMapper;
 
     public LoginResponse login(LgSurveyRequest request) {
         if (!checkParams(request)) {
@@ -70,6 +74,19 @@ public class LgSurveyService {
         LgSurveyTransfer transfer = new LgSurveyTransfer();
         transfer.setResult(LgSurveyResult.from(historyPO.getLogTimestampMils(), historyPO.getPhysique(), map));
         transfer.setAnswers(JsonTool.parse(historyPO.getAnswerJson(), ANSWER_TYPE.getClass()));
+        transfer.setTimestamp(historyPO.getLogTimestampMils());
+        return transfer;
+    }
+
+    public LgMentalTransfer queryMental(String idCard) {
+        Preconditions.checkArgument(!StringTool.isEmpty(idCard) && idCard.length() == 18, "参数错误");
+        int surveyId = 105;
+        LgMentalRecordHistoryPO historyPO = mentalRecordHistoryMapper.queryLatest(idCard, surveyId);
+        if (historyPO == null) return LgMentalTransfer.EMPTY;
+        LgMentalTransfer transfer = new LgMentalTransfer();
+        transfer.setResult(JsonTool.parse(historyPO.getScoreJson(), MENTAL_RESULT_TYPE.getClass()));
+        transfer.setAnswers(JsonTool.parse(historyPO.getAnswerJson(), ANSWER_TYPE.getClass()));
+        transfer.setTimestamp(historyPO.getLogTimestampMils());
         return transfer;
     }
 

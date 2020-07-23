@@ -7,8 +7,14 @@
         insert into `answer`(
          `user_id`, `survey_id`, `question_id`, `answer_id`, `invest_timestamp`)
          values
-        (#{userId}, #{surveyId}, #{questionId}, #{optionId}, #{investTimeStamp})
+        (#{userId}, #{surveyId}, #{questionId}, #{answerId}, #{investTimeStamp})
     </insert>
+
+    <select id="queryAnswer" resultType="AnswerPO">
+        select `id`,  `user_id`, `survey_id`, `question_id`, `answer_id`, `invest_timestamp`
+        from `answer`
+        where `survey_id` = #{surveyId}
+    </select>
 
 
     <select id="queryOptions" resultType="OptionPO">

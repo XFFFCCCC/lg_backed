@@ -41,7 +41,7 @@ public class SurveyServiceImpl implements SurveyService {
             answerPO.setUserId(userId);
             answerPO.setSurveyId(answerRequest.getSurveyId());
             answerPO.setQuestionId(answer.getQuestionId());
-            answerPO.setOptionId(answer.getOptionId());
+            answerPO.setAnswerId(answer.getOptionId());
             answerPO.setInvestTimeStamp(System.currentTimeMillis());
             surveyInfoMapper.addAnswer(answerPO);
             score += Score(answer.getOptionId());

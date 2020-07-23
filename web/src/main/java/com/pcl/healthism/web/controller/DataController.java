@@ -14,11 +14,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.List;
+import java.util.Scanner;
 
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/data")
+@RequestMapping("/hospital/data")
 public class DataController {
 
     private final EmotionLogMapper emotionLogMapper;
@@ -45,4 +46,5 @@ public class DataController {
         List<FoodEatenLogPO> foodEatenLogPOS = foodEatenLogMapper.queryWithGps(null, startTime, endTime, null, null, null);
         return foodEatenLogPOS;
     }
+
 }

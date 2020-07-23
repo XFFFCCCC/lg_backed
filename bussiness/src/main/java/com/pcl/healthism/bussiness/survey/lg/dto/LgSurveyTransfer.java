@@ -9,6 +9,8 @@ import java.util.List;
 public class LgSurveyTransfer {
     List<Answer> answers;
     LgSurveyResult result;
+    private long timestamp;
+
 
     public final static LgSurveyTransfer EMPTY = new LgSurveyTransfer();
 }

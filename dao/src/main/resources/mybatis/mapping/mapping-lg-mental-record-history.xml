@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pcl.healthism.dao.mapper.LgMentalRecordHistoryMapper">
+
+    <sql id="table_columns">
+        `id`,  `survey_id` , `id_card`, `answer_json`, `score_json`, `log_timestamp_mils`
+    </sql>
+
+    <!--插入数据-->
+    <insert id="insert" parameterType="LgMentalRecordHistoryPO" keyProperty="id" >
+        insert into `lg_mental_record_history`
+        (  `survey_id` , `id_card`,  `answer_json`, `score_json`, `log_timestamp_mils`)
+         values
+        ( #{surveyId}, #{idCard},  #{answerJson},  #{scoreJson}, #{logTimestampMils})
+    </insert>
+
+    <select id="queryLatest" resultType="LgMentalRecordHistoryPO">
+        select <include refid="table_columns"></include>
+        from `lg_mental_record_history`
+        where `id_card` = #{idCard} and `survey_id` =#{surveyId}
+        order by `id` desc
+        limit 1
+    </select>
+
+</mapper>
